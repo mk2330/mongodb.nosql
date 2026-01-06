@@ -1,0 +1,106 @@
+#01
+dbcmr> show collections
+
+#02
+dbcmr> show dbs
+admin   40.00 KiB
+config  96.00 KiB
+dbspr   40.00 KiB
+local   72.00 KiB
+
+#03
+dbcmr> db.createCollection('tbler')
+{ ok: 1 }
+
+#04
+dbcmr> show collections
+tbler
+
+#05
+dbcmr> show dbs
+admin   40.00 KiB
+config  96.00 KiB
+dbcmr    8.00 KiB
+dbspr   40.00 KiB
+local   72.00 KiB
+
+#06
+dbcmr> db.tbler.insertOne({rno: 1001, sname:'x5', m1: 56.5, m2:63,total:this.m1 + this.m2, avg: this.total/2, result:(this.m1>34.4 && this.m2>34.4 ? 'Pass': 'Fail')})
+{
+  acknowledged: true,
+  insertedId: ObjectId('694d5480b02bb73fef1e2621')
+}
+
+#07
+dbcmr> db.tbler.find()
+[
+  { _id: 1, rno: 1001, sname: 'x5', m1: 56.6, m2: 63 },
+  { _id: 2, rno: 1002, sname: 'x3', m1: 45.5, m2: 36 },
+  { _id: 3, rno: 1003, sname: 'x1', m1: 43, m2: 49.5 },
+  { _id: 4, rno: 1004, sname: 'x2', m1: 59, m2: 47.5 },
+  { _id: 5, rno: 1005, sname: 'x4', m1: 52, m2: 54.5 },
+  {
+    _id: ObjectId('694d5480b02bb73fef1e2621'),
+    rno: 1001,
+    sname: 'x5',
+    m1: 56.5,
+    m2: 63,
+    total: NaN,
+    avg: NaN,
+    result: 'Fail'
+  }
+]
+
+#08
+dbcmr> db.tbler.insertOne({_id: 1, rno: 1002, sname:'x3', m1: 45.5, m2:52,total:this.m1 + this.m2, avg: this.total/2, result:(this.m1>34.4 && this.m2>34.4 ? 'Pass': 'Fail')})
+{ acknowledged: true, insertedId: 1 }#09
+dbcmr> db.tbler.insertOne({_id: 1,rno: 1003, sname:'x1', m1: 61, m2:54.5,total:this.m1 + this.m2, avg: this.total/2, result:(this.m1>34.4 && this.m2>34.4 ? 'Pass': 'Fail')})
+MongoServerError: E11000 duplicate key error collection: dbcmr.tbler index: _id_ dup key: { _id: 1 }
+
+#09
+dbmcr> db.tbler.insertOne({_id: 1, rno: 1003, sname:'x1', m1: 61, m2:54.5,total:this.m1 + this.m2, avg: this.total/2, result:(this.m1>34.4 && this.m2>34.4 ? 'Pass': 'Fail')})
+MongoServerError: E11000 duplicate key error collection: dbmcr.tbler index: _id_ dup key: { _id: 1 }
+
+#10
+dbcmr> db.tbler.insertOne({_id: 2, 
+rno: 1003,
+sname: 'x1', m1: 61, m2: 54.5, 
+total:(isNaN(Number(this.m1)) ? 0 : Number(this.m1)) + (isNaN(Number(this.m2)) ? 0 : Number(this.m2)), 
+avg: (isNaN(Number(this.total)) ? 0 : Number(this.total )) / 2, 
+result:(this.m1 > 34.4 && this.m2 > 34.4 ? 'Pass' : 'Fail')})
+{ acknowledged: true, insertedId: 2 }
+
+#11
+dbcmr> db.tbler.find()
+[
+  {
+    _id: ObjectId('694925997e35520ff41e2621'),
+    rno: 1001,
+    sname: 'x5',
+    m1: 56.5,
+    m2: 63,
+    total: NaN,
+    avg: NaN,
+    result: 'Fail'
+  },
+  {
+    _id: 1,
+    rno: 1002,
+    sname: 'x3',
+    m1: 45.5,
+    m2: 52,
+    total: NaN,
+    avg: NaN,
+    result: 'Fail'
+  },
+  {
+    _id: 2,
+    rno: 1003,
+    sname: 'x1',
+    m1: 61,
+    m2: 54.5,
+    total: 0,
+    avg: 0,
+    result: 'Fail'
+  }
+]

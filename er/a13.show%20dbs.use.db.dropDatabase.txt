@@ -1,0 +1,83 @@
+#01
+test> db
+test
+
+#02
+test> show dbs
+admin   40.00 KiB
+config  72.00 KiB
+dbcmr   56.00 KiB
+dbmcr   40.00 KiB
+dbspr   40.00 KiB
+local   72.00 KiB
+test    40.00 KiB
+
+#03
+test> use dbcmr
+switched to db dbcmr
+
+#04
+dbcmr> db
+dbcmr
+
+#05
+dbcmr> show dbs;
+admin   40.00 KiB
+config  72.00 KiB
+dbcmr   56.00 KiB
+dbmcr   40.00 KiB
+dbspr   40.00 KiB
+local   72.00 KiB
+test    40.00 KiB
+
+#06
+dbcmr> db.dropDatabase()
+{ ok: 1, dropped: 'dbcmr' }
+
+#07
+dbcmr> show dbs;
+admin   40.00 KiB
+config  72.00 KiB
+dbmcr   40.00 KiB
+dbspr   40.00 KiB
+local   72.00 KiB
+test    40.00 KiB
+
+#08
+dbcmr> use local
+switched to db local
+
+#09
+local> show dbs
+admin   40.00 KiB
+config  72.00 KiB
+dbmcr   40.00 KiB
+dbspr   40.00 KiB
+local   72.00 KiB
+test    40.00 KiB
+
+#10
+local> use dbcmr
+switched to db dbcmr
+
+#11
+dbcmr> show dbs
+admin   40.00 KiB
+config  72.00 KiB
+dbmcr   40.00 KiB
+dbspr   40.00 KiB
+local   72.00 KiB
+test    40.00 KiB
+
+#12
+dbcmr> use local
+switched to db local
+
+#13
+local> show dbs
+admin   40.00 KiB
+config  72.00 KiB
+dbmcr   40.00 KiB
+dbspr   40.00 KiB
+local   72.00 KiB
+test    40.00 KiB
